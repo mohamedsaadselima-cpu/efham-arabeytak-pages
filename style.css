@@ -2,14 +2,15 @@
 @font-face{font-family:'Cairo';src:url('assets/fonts/Cairo-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Cairo';src:url('assets/fonts/Cairo-600.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:'Cairo';src:url('assets/fonts/Cairo-700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo-900.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}:root{
+@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo-900.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
+:root{
   --emerald:#101113;
   --panel:#1C1D20;
   --sand:#C9A45B;
   --mint:#B9B7B1;
   --pearl:#F2F0EB;
   --danger:#D08A5C;
-  --line:#34312A;
+  --line:rgba(201,164,91,.16);
   --r:20px;
 }
 *{box-sizing:border-box}
@@ -135,7 +136,24 @@ ul.check li::before{content:"✓";position:absolute;right:0;top:0;color:var(--mi
 @media(min-width:520px){.pair{grid-template-columns:1fr 1fr}}
 .pair .photo{margin:0}
 
-/* the hub reads like the app's section cards: drawing at the start, text beside it */
+/* one card per item, the way the app draws it */
+.item .ihead{display:flex;align-items:flex-start;gap:12px;margin:0 0 10px}
+.item .ihead .art{flex:0 0 auto;color:#C9A45B}
+.item .ihead .art svg{display:block;width:38px;height:38px}
+.item .ihead .n{display:block;font-size:12px;font-weight:700;color:#5C4A2C;letter-spacing:1px;margin:0 0 2px}
+.item .ihead h3{margin:0;font-size:17.5px;line-height:1.6}
+.item .v{display:inline-flex;margin:2px 0 10px}
+.sevnote{font-size:14px;color:#B9B7B1;margin:-4px 0 12px}
+.why,.watch,.place,.expert{font-size:15.5px;line-height:1.85}
+.watch{border-inline-start:2px solid #D08A5C;padding-inline-start:12px;color:#DCD3CB}
+.reviewed{font-size:11.5px;color:#7C7A74;margin-top:6px}
+.src a{color:#C9A45B}
+.safety{border:1px solid #67412D;background:#2C211B;border-radius:16px;padding:14px 16px;margin:18px 0}
+.safety b{display:block;color:#C9A45B;margin-bottom:4px}
+.grp{font-size:18px;margin:30px 0 10px;color:#F2F0EB;border-bottom:1px solid #34312A;padding-bottom:8px}
+.listhead{font-size:19px;color:#C9A45B;margin:26px 0 12px}
+.hero .logo{width:74px;height:auto;display:block;margin:0 0 14px}
+.cta.call{background:transparent;border:1px solid #C9A45B;color:#C9A45B}
 .hub .tile{flex-direction:row;align-items:center;gap:14px;padding:14px}
 .hub .tile-art{padding:0;flex:0 0 auto}
 .hub .tile-art img{width:46px;height:46px;padding:10px;border-radius:14px}
@@ -144,12 +162,4 @@ ul.check li::before{content:"✓";position:absolute;right:0;top:0;color:var(--mi
 .hub .tile h3{margin:0 0 3px;font-size:16.5px}
 .hub .tile p{margin:0 0 6px;font-size:13.5px;line-height:1.7}
 .hub .tile .go{font-size:12.5px}
-
-/* the app's own drawing weight, per item */
-.item .art{flex:0 0 auto;display:block;color:#C9A45B;opacity:.95}
-.item .art svg{display:block;width:40px;height:40px}
-.ihead{display:flex;align-items:center;gap:12px;margin:0 0 8px}
-.ihead h3{margin:0}
-.item .k{display:flex;align-items:center;gap:10px;margin:0 0 6px}
-.item .k .art svg{width:30px;height:30px}
-.foot .dev{color:#5C4A2C;font-size:12.5px;letter-spacing:.2px}
+.foot .dev{color:#5C4A2C;font-size:12.5px}
